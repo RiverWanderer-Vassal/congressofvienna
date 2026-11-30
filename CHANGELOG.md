@@ -12,7 +12,7 @@ Fixes to a63, found in the a63 play test (30 Nov 2026, log CoV-a63-test-log.vlog
 
 Tested on the iMac with debug build, log CoV-a64-fix-test-log.vlog: Grande Armée Poland → Silesia (French −2, Russian +2 from the Army of Silesia moving into Poland), back again (Russian −2, French +2), and Eastern Army Valencia → Southern Spain (British −2, French +2 from the Army of the Mediterranean moving into Valencia), each scored once.
 
-Napoleon in battle: not a bug. In the a62 test game the Initial Situation Card was B-1, which says "Napoleon may only be used in the Diplomacy phase this turn", so the module correctly left him unhighlighted in the turn 1 battles. Otherwise Napoleon is highlighted in the War phase for battles on Fronts A and B (and C or F when the fight is at Paris or Lyon).
+Napoleon in battle: not a bug. In the a62 test game the Initial Situation Card was B-1, which says "Napoleon may only be used in the Diplomacy phase this turn", so the module correctly left him unhighlighted in the turn 1 battles. Otherwise Napoleon is highlighted in the War phase for battles on Fronts A and B, and for some battles on Fronts C and F near Paris.
 
 ## 2.0.0a63 (not released; superseded by a64)
 
