@@ -413,6 +413,9 @@ def end_of_battle(raw):
                                           ('used', '59153,0,eobReturned', 'true')])
            + gp('EobWithdrew', '', [('battle start', INIT, ''), ('France withdrew', '59141,0,eobFRwd', 'FR'),
                                     ('Coalition withdrew', '59142,0,eobCOwd', 'CO')])
+           + gp('a64T1Retreat', '', [('Situation Card turn 1 rule: French retreat/withdrawal two spaces on A or B', '57559,0,SCFRturn1BattleRulesAB', 'AB'),
+                                     ('Situation Card turn 1 rule: French withdrawal two spaces on A or B', '57560,0,SCFRturn1BattleRulesC', 'C'),
+                                     ('end of turn', '57419,0,RESET', '')])
            + gp('EobNapStart', 'true', [('Napoleon active at the start of the battle', INIT, '{NapoleonActive}')])
            + units['FR'] + units['CO']
            + gp('EobHitsFR', '0', [('losses inflicted by France', READ, '{' + hits['FR'] + '}')])
@@ -466,10 +469,11 @@ def end_of_battle(raw):
           '"Minor battle (' + starts + '; 4 each needed): no VP [13.4.6]."}')
     hold = ' lost by exactly one while defending in the mountains: it may hold them (Battle menu) before any Army moves [13.4.5]."'
     r3 = '{!LockFRhold ? "<b>" + mFR + "</b>' + hold + ' : !LockCOhold ? "<b>" + mCO + "</b>' + hold + ' : ""}'
-    r4 = ('{EobWithdrew != "" ? ' + wd + ' + " withdrew: it retreats one space if it was defending or both sides had Military '
-          'Operations, otherwise it stays in its space. " + ' + nwd + ' + " advances into a vacated space if it has a Military '
+    r4 = ('{EobWithdrew != "" ? ' + wd + ' + (EobWithdrew == "FR" && ActiveFront =~ "A|B" && a64T1Retreat != "" ? '
+          '" withdrew: it must retreat two spaces this turn (Situation Card). " : " withdrew: it retreats one space if it was '
+          'defending or both sides had Military Operations, otherwise it stays in its space. ") + ' + nwd + ' + " advances into a vacated space if it has a Military '
           'Operation [13.4.2]." : EobWinner == "draw" ? "Draw: the defending Army stays in place, no Army moves [13.4.5]." : '
-          '(EobWinner == "FR" ? EobFRatk : EobCOatk) ? ' + lose + ' + " retreats one space to its rear and " + ' + win +
+          '(EobWinner == "FR" ? EobFRatk : EobCOatk) ? ' + lose + ' + " retreats " + (EobWinner == "CO" && ActiveFront =~ "A|B" && a64T1Retreat == "AB" ? "two spaces (Situation Card, this turn)" : "one space") + " to its rear and " + ' + win +
           ' + " advances into it, unless the mountains are held. Allied Armies in their Front Start Space and the Grande Armée '
           'in Paris do not retreat; the War of 1812 Box has no advance [13.4.5]." : ' + win +
           ' + " beat off the attack: no Army moves [13.4.5]."}')
@@ -614,24 +618,24 @@ def space_vp_on_block_move(raw):
                        '<VASSAL.build.module.properties.GlobalProperty description="a63: space VP change of the last Army block move" '
                        'initialValue="0" isNumeric="false" max="null" min="null" name="a63VPdelta" wrap="false"/>\n            ' + anchor)
     # 3. Army prototype: work out the change on each block move and send it to this side's VP marker.
-    #    Dragged block: from the drag macro, before anything else moves it (OldZone is the space left).
-    #    Block moved by the module (paired block, Grande Armee to Paris): around its moveToZone, reading
-    #    the space before and after the move.
+    #    Run after a drag (drag macro) and after a move made by the module (paired block, Grande Armee to
+    #    Paris: after moveToZone). The change is from the space the block was last scored in (a63Zone) to
+    #    its current space, so the several move signals a block can get score only once.
     #    The VP marker evaluates the addVP parameters itself, so the change travels in a global (a63VPdelta).
     m, pid, t, s = prototype(raw, 'Army')
     i = index_of(t, 'macro;Drag &amp; Drop into battle zone...;') if any(x.startswith('macro;Drag &amp; Drop into battle zone...;') for x in t) \
         else index_of(t, 'macro;Drag & Drop into battle zone...;')
     old = ';;57990\\,0\\,reportFront,'
     assert t[i].count(old) == 1, t[i]
-    t[i] = t[i].replace(old, ';;59170\\,0\\,a63vpCalc,59176\\,0\\,a63vpNew,59171\\,0\\,a63vpCalc2,59172\\,0\\,a63vpGo,57990\\,0\\,reportFront,')
+    t[i] = t[i].replace(old, ';;59170\\,0\\,a63vpCalc,59176\\,0\\,a63vpNew,59171\\,0\\,a63vpCalc2,59177\\,0\\,a63vpBase,59172\\,0\\,a63vpGo,57990\\,0\\,reportFront,')
     j = index_of(t, "macro;Don't try if Zone is not defined;")
     old = ';;57995\\,0\\,moveToZone;'
     assert t[j].count(old) == 1, t[j]
-    t[j] = t[j].replace(old, ';;59175\\,0\\,a63vpPre,57995\\,0\\,moveToZone,59176\\,0\\,a63vpNew,59171\\,0\\,a63vpCalc2,59172\\,0\\,a63vpGo;')
+    t[j] = t[j].replace(old, ';;57995\\,0\\,moveToZone,59170\\,0\\,a63vpCalc,59176\\,0\\,a63vpNew,59171\\,0\\,a63vpCalc2,59177\\,0\\,a63vpBase,59172\\,0\\,a63vpGo;')
     def vp_at(zone):
         return ('(%s == "Paris" || (sideCode == "FR" && armyFront =~ "B|C|F" && ("" + GetZoneProperty("IsArmyZone", %s, CurrentMap)) == "true") '
                 '? (sideCode == "FR" ? 0 : -99) : ("" + GetZoneProperty("FrontTrack", %s, CurrentMap)) == armyFront '
-                '&& ("" + GetZoneProperty("VP" + sideCode, %s, CurrentMap)) != "" ? GetZoneProperty("VP" + sideCode, %s, CurrentMap) : -99)') % (zone, zone, zone, zone, zone)
+                '&& ("x" + GetZoneProperty("VP" + sideCode, %s, CurrentMap)) != "x" ? GetZoneProperty("VP" + sideCode, %s, CurrentMap) : -99)') % (zone, zone, zone, zone, zone)
     def changer(key, expr):
         return seq_encode(['', key, seq_encode(['P', expr], ',')], ':')
     def prop(name, changers, desc):
@@ -641,9 +645,10 @@ def space_vp_on_block_move(raw):
                            desc, 'Current Zone/Current Map/Module', ''], ';')
     gate = 'GameStarted && Phase >= Conference && vpOld > -99 && vpNew > -99'
     new = [
-        prop('vpOld', [changer('59170,0,a63vpCalc', '{OldZone == CurrentZone ? -99 : ' + vp_at('OldZone') + '}'),
-                       changer('59175,0,a63vpPre', '{' + vp_at('CurrentZone') + '}')],
-             'a63: VP this side held on the Front from the space left (-99: no change) [13.5]'),
+        prop('vpOld', [changer('59170,0,a63vpCalc', '{a63Zone != "" ? ' + vp_at('a63Zone') + ' : OldZone == CurrentZone ? -99 : ' + vp_at('OldZone') + '}')],
+             'a63: VP this side held on the Front from the space last scored, else the space left (-99: no change) [13.5]'),
+        prop('a63Zone', [changer('59177,0,a63vpBase', '{CurrentZone}')],
+             'a63: space this block was last scored in (repeat triggers then score nothing) [13.5]'),
         prop('vpNew', [changer('59176,0,a63vpNew', '{' + vp_at('CurrentZone') + '}')],
              'a63: VP this side holds on the Front from the space entered [13.5]'),
         prop('vpDelta', [changer('59171,0,a63vpCalc2', '{' + gate + ' ? vpNew - vpOld : 0}')],
@@ -654,6 +659,8 @@ def space_vp_on_block_move(raw):
         'globalkey;;59173,0,a63vpSend;57983,0,addVP;;false;1;false;true;;Space VP to this side [13.5] (a63);0;'
         'COUNTER|true|MAP|$map$||||0|0||true|sideCode|$sideCode$|EQUALS||;false;prefixProp:mArmyMove,incVP:{a63VPdelta}',
     ]
+    if os.environ.get('A63_DEBUG'):
+        new.append('report;59176\\,0\\,a63vpNew,59172\\,0\\,a63vpGo,59173\\,0\\,a63vpSend;{"a63dbg " + BasicName + " side=" + sideCode + " front=" + armyFront + " old=" + OldZone + " cur=" + CurrentZone + " vpOld=" + vpOld + " vpNew=" + vpNew + " d=" + vpDelta + " ph=" + Phase + " ftO=" + GetZoneProperty("FrontTrack", OldZone, CurrentMap) + " vO=" + GetZoneProperty("VP" + sideCode, OldZone, CurrentMap) + " ftC=" + GetZoneProperty("FrontTrack", CurrentZone, CurrentMap) + " vC=" + GetZoneProperty("VP" + sideCode, CurrentZone, CurrentMap) + " map=" + CurrentMap + " pre=" + (OldZone == "Paris" || (sideCode == "FR" && armyFront =~ "B|C|F"))};;;a63 debug;false')
     k = index_of(t, 'macro;Common entry point for setting up army block on a drag')
     t[k + 1:k + 1] = new
     s[k + 1:k + 1] = [''] * len(new)

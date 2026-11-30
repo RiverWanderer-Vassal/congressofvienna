@@ -2,11 +2,17 @@
 
 ## 2.0.0a64 (in preparation)
 
-Fixes to a63, found in the a63 play test (30 Nov 2026, log CoV-a63-test-log.vlog):
+Fixes to a63, found in the a63 play test (30 Nov 2026, log CoV-a63-test-log.vlog) and the first a64 test (CoV-a64-test-log.vlog):
 
 - Space VPs on Army block moves now reach the VP marker. In a63 the change was worked out but the VP marker read it as blank, so the report said "French VP from 60 → 60" (twice) and nothing changed. The change now travels in a global property (a63VPdelta).
-- The paired block that the module moves for you (and the Grande Armée sent to Paris) now scores its own space VPs. a63 worked them out before the block had moved, so they came to nothing. The value of the space is now read just before and just after the module's move.
-- A dragged block works out its change straight away, before any other block is moved.
+- Each Army block remembers the space it last scored from and scores the difference when it moves. Vassal sends a block several move signals, so a63 and the first a64 could score a move twice (the Grande Armée partner did) or not at all; repeated signals now give no change.
+- The paired block that the module moves for you (and the Grande Armée sent to Paris) scores its own space VPs, Coalition sides included.
+- A space worth 0 VP (for example Polesia for Russia, Southern Spain for Britain) was read as "no value", so a block moving into or out of it scored nothing. Fixed.
+- End of battle on turn 1: when Situation Card A or B (or C, for withdrawals) is in play, the advance and retreat note now says France retreats or withdraws two spaces on Fronts A and B, not one.
+
+Tested on the iMac with debug build, log CoV-a64-fix-test-log.vlog: Grande Armée Poland → Silesia (French −2, Russian +2 from the Army of Silesia moving into Poland), back again (Russian −2, French +2), and Eastern Army Valencia → Southern Spain (British −2, French +2 from the Army of the Mediterranean moving into Valencia), each scored once.
+
+Napoleon in battle: not a bug. In the a62 test game the Initial Situation Card was B-1, which says "Napoleon may only be used in the Diplomacy phase this turn", so the module correctly left him unhighlighted in the turn 1 battles. Otherwise Napoleon is highlighted in the War phase for battles on Fronts A and B (and C or F when the fight is at Paris or Lyon).
 
 ## 2.0.0a63 (not released; superseded by a64)
 
