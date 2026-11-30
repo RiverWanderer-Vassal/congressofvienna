@@ -1,6 +1,14 @@
 # Changelog
 
-## 2.0.0a63 (in preparation)
+## 2.0.0a64 (in preparation)
+
+Fixes to a63, found in the a63 play test (30 Nov 2026, log CoV-a63-test-log.vlog):
+
+- Space VPs on Army block moves now reach the VP marker. In a63 the change was worked out but the VP marker read it as blank, so the report said "French VP from 60 → 60" (twice) and nothing changed. The change now travels in a global property (a63VPdelta).
+- The paired block that the module moves for you (and the Grande Armée sent to Paris) now scores its own space VPs. a63 worked them out before the block had moved, so they came to nothing. The value of the space is now read just before and just after the module's move.
+- A dragged block works out its change straight away, before any other block is moved.
+
+## 2.0.0a63 (not released; superseded by a64)
 
 Everything in 2.0.0a62 below, plus:
 

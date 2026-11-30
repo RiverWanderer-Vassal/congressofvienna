@@ -610,36 +610,53 @@ def space_vp_on_block_move(raw):
     # 2. the report prefix
     anchor = '<VASSAL.build.module.properties.GlobalProperty description="a61: VP report prefix" initialValue="" isNumeric="false" max="null" min="null" name="mSpaceControl"'
     raw = replace_once(raw, anchor, '<VASSAL.build.module.properties.GlobalProperty description="a63: VP report prefix for Army '
-                       'block moves" initialValue="" isNumeric="false" max="null" min="null" name="mArmyMove" wrap="false"/>\n            ' + anchor)
-    # 3. Army prototype: on entry, after reset, work out the change and send it to this side's VP marker
+                       'block moves" initialValue="" isNumeric="false" max="null" min="null" name="mArmyMove" wrap="false"/>\n            '
+                       '<VASSAL.build.module.properties.GlobalProperty description="a63: space VP change of the last Army block move" '
+                       'initialValue="0" isNumeric="false" max="null" min="null" name="a63VPdelta" wrap="false"/>\n            ' + anchor)
+    # 3. Army prototype: work out the change on each block move and send it to this side's VP marker.
+    #    Dragged block: from the drag macro, before anything else moves it (OldZone is the space left).
+    #    Block moved by the module (paired block, Grande Armee to Paris): around its moveToZone, reading
+    #    the space before and after the move.
+    #    The VP marker evaluates the addVP parameters itself, so the change travels in a global (a63VPdelta).
     m, pid, t, s = prototype(raw, 'Army')
-    i = index_of(t, 'macro;Common entry point for setting up army block on a drag')
-    old = '57993\\,0\\,chkDropPoint,57352\\,0\\,reset;'
-    assert t[i].count(old) == 1
-    t[i] = t[i].replace(old, '57993\\,0\\,chkDropPoint,57352\\,0\\,reset,59170\\,0\\,a63vpCalc,59171\\,0\\,a63vpCalc2,59172\\,0\\,a63vpGo;')
+    i = index_of(t, 'macro;Drag &amp; Drop into battle zone...;') if any(x.startswith('macro;Drag &amp; Drop into battle zone...;') for x in t) \
+        else index_of(t, 'macro;Drag & Drop into battle zone...;')
+    old = ';;57990\\,0\\,reportFront,'
+    assert t[i].count(old) == 1, t[i]
+    t[i] = t[i].replace(old, ';;59170\\,0\\,a63vpCalc,59176\\,0\\,a63vpNew,59171\\,0\\,a63vpCalc2,59172\\,0\\,a63vpGo,57990\\,0\\,reportFront,')
+    j = index_of(t, "macro;Don't try if Zone is not defined;")
+    old = ';;57995\\,0\\,moveToZone;'
+    assert t[j].count(old) == 1, t[j]
+    t[j] = t[j].replace(old, ';;59175\\,0\\,a63vpPre,57995\\,0\\,moveToZone,59176\\,0\\,a63vpNew,59171\\,0\\,a63vpCalc2,59172\\,0\\,a63vpGo;')
     def vp_at(zone):
         return ('(%s == "Paris" || (sideCode == "FR" && armyFront =~ "B|C|F" && ("" + GetZoneProperty("IsArmyZone", %s, CurrentMap)) == "true") '
                 '? (sideCode == "FR" ? 0 : -99) : ("" + GetZoneProperty("FrontTrack", %s, CurrentMap)) == armyFront '
                 '&& ("" + GetZoneProperty("VP" + sideCode, %s, CurrentMap)) != "" ? GetZoneProperty("VP" + sideCode, %s, CurrentMap) : -99)') % (zone, zone, zone, zone, zone)
-    def prop(name, key, expr, desc):
-        return seq_encode(['PROP', name, 'false,0,100,false',
-                           seq_encode([seq_encode(['', key, seq_encode(['P', expr], ',')], ':')], ','), desc], ';')
-    gate = 'GameStarted && Phase >= Conference && OldZone != CurrentZone && vpOld > -99 && vpNew > -99'
+    def changer(key, expr):
+        return seq_encode(['', key, seq_encode(['P', expr], ',')], ':')
+    def prop(name, changers, desc):
+        return seq_encode(['PROP', name, 'false,0,100,false', seq_encode(changers, ','), desc], ';')
+    def gprop(name, key, expr, desc):
+        return seq_encode(['setprop', name, 'false,0,100,false', seq_encode([changer(key, expr)], ','),
+                           desc, 'Current Zone/Current Map/Module', ''], ';')
+    gate = 'GameStarted && Phase >= Conference && vpOld > -99 && vpNew > -99'
     new = [
-        prop('vpOld', '59170,0,a63vpCalc', '{' + vp_at('OldZone') + '}',
+        prop('vpOld', [changer('59170,0,a63vpCalc', '{OldZone == CurrentZone ? -99 : ' + vp_at('OldZone') + '}'),
+                       changer('59175,0,a63vpPre', '{' + vp_at('CurrentZone') + '}')],
              'a63: VP this side held on the Front from the space left (-99: no change) [13.5]'),
-        prop('vpNew', '59170,0,a63vpCalc', '{' + vp_at('CurrentZone') + '}',
+        prop('vpNew', [changer('59176,0,a63vpNew', '{' + vp_at('CurrentZone') + '}')],
              'a63: VP this side holds on the Front from the space entered [13.5]'),
-        prop('vpDelta', '59171,0,a63vpCalc2', '{' + gate + ' ? vpNew - vpOld : 0}', 'a63: space VP change from this move [13.5]'),
-        seq_encode(['setprop', 'mArmyMove', 'false,0,100,false',
-                    seq_encode([seq_encode(['', '59171,0,a63vpCalc2', seq_encode(['P', '{BasicName + " to " + CurrentZone + " [13.5]"}'], ',')], ':')], ','),
-                    'a63: VP report prefix', 'Current Zone/Current Map/Module', ''], ';'),
-        'macro;a63: space VP change;;59172,0,a63vpGo;{vpDelta != 0};;59173\\,0\\,a63vpSend;false;;;counted;;;;false;;1;1',
+        prop('vpDelta', [changer('59171,0,a63vpCalc2', '{' + gate + ' ? vpNew - vpOld : 0}')],
+             'a63: space VP change from this move [13.5]'),
+        gprop('mArmyMove', '59174,0,a63vpSet', '{BasicName + " to " + CurrentZone + " [13.5]"}', 'a63: VP report prefix'),
+        gprop('a63VPdelta', '59174,0,a63vpSet', '{vpDelta}', 'a63: space VP change handed to the VP marker'),
+        'macro;a63: space VP change;;59172,0,a63vpGo;{vpDelta != 0};;59174\\,0\\,a63vpSet,59173\\,0\\,a63vpSend;false;;;counted;;;;false;;1;1',
         'globalkey;;59173,0,a63vpSend;57983,0,addVP;;false;1;false;true;;Space VP to this side [13.5] (a63);0;'
-        'COUNTER|true|MAP|$map$||||0|0||true|sideCode|$sideCode$|EQUALS||;false;prefixProp:mArmyMove,incVP:{vpDelta}',
+        'COUNTER|true|MAP|$map$||||0|0||true|sideCode|$sideCode$|EQUALS||;false;prefixProp:mArmyMove,incVP:{a63VPdelta}',
     ]
-    t[i + 1:i + 1] = new
-    s[i + 1:i + 1] = ['', '', '', '', '', '']
+    k = index_of(t, 'macro;Common entry point for setting up army block on a drag')
+    t[k + 1:k + 1] = new
+    s[k + 1:k + 1] = [''] * len(new)
     raw = put_prototype(raw, m, pid, t, s)
     # 4. Return markers no longer applies space VPs (the block moves do)
     raw = raw.replace('hotkeys="59159\\,0\\,eobRetR,59158\\,0\\,eobSpaceVP,', 'hotkeys="59159\\,0\\,eobRetR,')
@@ -653,7 +670,7 @@ def version(raw):
     old = 'nextPieceSlotId="3804" version="2.0.0a60"'
     if old not in raw:
         return None
-    return replace_once(raw, old, 'nextPieceSlotId="3804" version="2.0.0a63"')
+    return replace_once(raw, old, 'nextPieceSlotId="3804" version="2.0.0a64"')
 
 
 FIXES = [env_second_die_after_draw, milop_restrictions, battle_cards_from_every_hand, paired_fronts, mountain_hold,
