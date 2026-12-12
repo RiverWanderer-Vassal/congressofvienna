@@ -24,5 +24,4 @@ Mark Benson's tools/ scripts: Fan Module Source Licence 1.0).
    carry the header "SPDX-License-Identifier: LicenseRef-Fan-Module-1.0".
 
 GMT Games' art, card text and other game content in dist/ are GMT's and not licensed by either licence.
-Copies of tools/ taken before 2.0.0a66 (2026-12-12) keep the LGPL 2.1 they were published under. This is not legal
-advice.
+Copies of tools/ taken before 2.0.0a66 (2026-12-12) keep the LGPL 2.1 they were published under.
