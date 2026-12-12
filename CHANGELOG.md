@@ -1,6 +1,13 @@
 # Changelog
 
-## 2.0.0a65
+## 2.0.0a66
+
+Everything in 2.0.0a65 below, plus (Mark, 12 Dec 2026):
+
+- GMT's notice is now three lines, in the About box, `LICENSE.txt` in the module and the README: "Vassal module produced under GMT Games' Fan Creation Policy (gmtgames.com/t-licensing.aspx)." "All original game content for Congress of Vienna is copyright and TM GMT Games, LLC, and may be used only under that policy." "An unofficial community project; not an official GMT Games release."
+- Licences: `LICENSE` explains the split. The module stays LGPL 2.1; Mark Benson's build and triage scripts in `tools/` are under the Fan Module Source Licence 1.0 (Congress of Vienna in Vassal or CyberBoard only, within GMT's policy; no ports, no commercial use). `LICENSE.txt` in the module says so.
+
+## 2.0.0a65 (superseded by a66)
 
 Everything in 2.0.0a64 below, plus (Mark, 12 Dec 2026, GMT Fan Creation Policy):
 

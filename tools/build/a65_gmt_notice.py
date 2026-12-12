@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Congress of Vienna build and triage scripts.
 """2.0.0a65: GMT Fan Creation Policy (gmtgames.com/t-licensing.aspx; Mark, 2026-12-12). Run from the repository root:
     python3 tools/build/a65_gmt_notice.py
 - The policy's notice, word for word, in the About box (ModuleOther1 / moduledata extra1) and dist/LICENSE.txt.
