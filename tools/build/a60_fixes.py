@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Congress of Vienna build and triage scripts.
 """Fixes applied to dist/buildFile.xml for 2.0.0a60. Run from the repository root:
     python3 tools/build/a60_fixes.py
 Each fix edits the raw XML text in place. A fix that finds its change already present is skipped, so the

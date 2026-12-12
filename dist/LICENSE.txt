@@ -1,0 +1,8 @@
+Vassal module produced under GMT Games' Fan Creation Policy (gmtgames.com/t-licensing.aspx).
+All original game content for Congress of Vienna is copyright and TM GMT Games, LLC, and may be used only under that policy.
+An unofficial community project; not an official GMT Games release.
+
+Module: by Fredrik Lindner & Mark Benson, under the GNU Lesser General Public License 2.1. Mark Benson's build and
+triage scripts in the source (tools/) are under the Fan Module Source Licence 1.0: use only for Congress of Vienna in
+Vassal or CyberBoard, within GMT Games' Fan Creation Policy, free of charge; no ports, no commercial use. Source and
+full licence texts: https://github.com/RiverWanderer-Vassal/congressofvienna (LICENSE says which files each covers).

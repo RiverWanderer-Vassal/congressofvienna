@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Congress of Vienna build and triage scripts.
 """Summarise a VASSAL saved game (.vsav) or log (.vlog) attached to a GitHub issue.
 
 Accepts the file itself, the file renamed to .zip, or a .zip that contains one or more
