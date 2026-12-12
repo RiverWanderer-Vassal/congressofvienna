@@ -64,6 +64,10 @@ Game design by **Frank Esparrago**, system design by **Mark Herman**, graphics b
 Original Vassal module by **Joel Toppen & Frank Esparrago**; V2 by **Fredrik Lindner & Mark Benson**.
 See [CREDITS.md](CREDITS.md) for everyone who has worked on the module.
 
+## Reusing this module
+
+Thinking of reusing material from this module? GMT Games' content in it (the art, map, counters and cards, the game's names, and any card or rules text) is copyright and TM GMT Games, LLC. You may reuse it only under GMT Games' Fan Creation Policy, [https://www.gmtgames.com/t-licensing.aspx](https://www.gmtgames.com/t-licensing.aspx); for anything that policy does not allow, ask GMT Games (licensing@gmtgames.com). The module's code is under the licences set out in [LICENSE](LICENSE) (the module: LGPL 2.1; Mark Benson's tools/ scripts: Fan Module Source Licence 1.0).
+
 ## Copyright, permission and licence
 
 Vassal module produced under GMT Games' Fan Creation Policy (gmtgames.com/t-licensing.aspx).
