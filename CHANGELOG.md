@@ -1,6 +1,10 @@
 # Changelog
 
-## 2.0.0a66
+## 2.0.0a67
+
+Everything in 2.0.0a66 below, plus (Mark, 12 Dec 2026): "Reusing this module" in `LICENSE.txt` in the module, the source's `LICENSE` and the README. GMT Games' content in the module may be reused only under GMT Games' Fan Creation Policy (gmtgames.com/t-licensing.aspx); the code is under the licences in `LICENSE`.
+
+## 2.0.0a66 (superseded by a67)
 
 Everything in 2.0.0a65 below, plus (Mark, 12 Dec 2026):
 

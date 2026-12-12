@@ -6,3 +6,11 @@ Module: by Fredrik Lindner & Mark Benson, under the GNU Lesser General Public Li
 triage scripts in the source (tools/) are under the Fan Module Source Licence 1.0: use only for Congress of Vienna in
 Vassal or CyberBoard, within GMT Games' Fan Creation Policy, free of charge; no ports, no commercial use. Source and
 full licence texts: https://github.com/RiverWanderer-Vassal/congressofvienna (LICENSE says which files each covers).
+
+Reusing this module
+Thinking of reusing material from this module? GMT Games' content in it (the art, map, counters and cards, the
+game's names, and any card or rules text) is copyright and TM GMT Games, LLC. You may reuse it only under GMT Games'
+Fan Creation Policy, https://www.gmtgames.com/t-licensing.aspx; for anything that policy does not allow, ask GMT
+Games (licensing@gmtgames.com). The module's code is under the licences set out in LICENSE in the source,
+https://github.com/RiverWanderer-Vassal/congressofvienna (the module: LGPL 2.1; Mark Benson's tools/ scripts: Fan
+Module Source Licence 1.0).
