@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Congress of Vienna build and triage scripts.
 """Codec for VASSAL piece and prototype definitions (+/id/TYPE/STATE), ported from VASSAL 3.7's
 SequenceEncoder. decode_def/encode_def round-trip every definition in dist/buildFile.xml exactly."""
 import html, re

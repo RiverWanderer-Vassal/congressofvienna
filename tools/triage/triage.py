@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LicenseRef-Fan-Module-1.0 (see LICENSE): Congress of Vienna build and triage scripts.
 """Automated first-pass triage of a new GitHub issue with the Claude API.
 
 Run by .github/workflows/issue-triage.yml. It reads the issue, the summaries of any attached

@@ -1,8 +1,8 @@
 # Congress of Vienna – Vassal module
 
-> Unofficial, fan-made Vassal module; not an official GMT Games release.
->
-> All original game content for Congress of Vienna is copyright and TM GMT Games, LLC.
+> Vassal module produced under GMT Games' Fan Creation Policy (gmtgames.com/t-licensing.aspx).
+> All original game content for Congress of Vienna is copyright and TM GMT Games, LLC, and may be used only under that policy.
+> An unofficial community project; not an official GMT Games release.
 
 Vassal module for *Congress of Vienna* (GMT Games), v2 development series.
 
@@ -66,8 +66,9 @@ See [CREDITS.md](CREDITS.md) for everyone who has worked on the module.
 
 ## Copyright, permission and licence
 
-Unofficial, fan-made Vassal module; not an official GMT Games release.
-All original game content for Congress of Vienna is copyright and TM GMT Games, LLC.
+Vassal module produced under GMT Games' Fan Creation Policy (gmtgames.com/t-licensing.aspx).
+All original game content for Congress of Vienna is copyright and TM GMT Games, LLC, and may be used only under that policy.
+An unofficial community project; not an official GMT Games release.
 
 The rule book, playbook, errata and quick-start rules are not bundled in the module: Help links to GMT's own
 published copies.
@@ -88,8 +89,11 @@ the materials may not be used commercially without GMT's express permission. Buy
 The original module was created with the game's designer, Frank Esparrago, who is credited as a co-author of
 V1 (see [CREDITS.md](CREDITS.md)).
 
-**Module code.** The module authors have not published a separate licence. In its absence, the module's
-own work (its structure, buildFile.xml, scripting and Vassal configuration) is offered under the same licence
-as the Vassal engine it runs on: the **GNU Lesser General Public License v2.1** (see [LICENSE](LICENSE) and
-[Vassal's licence](https://github.com/vassalengine/vassal/blob/master/LICENSE)). This does not grant any
-rights in GMT Games' copyrighted content.
+**Module code.** Two licences ([LICENSE](LICENSE) says which files each covers). The module itself (its
+structure, buildFile.xml, scripting and Vassal configuration in `dist/`) is under the **GNU Lesser General Public
+License v2.1** ([LICENSE-LGPL-2.1.txt](LICENSE-LGPL-2.1.txt)); Version 2 is by Fredrik Lindner and Mark Benson and
+moves to a stricter licence only with both co-authors' agreement. Mark Benson's build and triage scripts in `tools/`
+are under the **Fan Module Source Licence 1.0** ([LICENSE-FAN-MODULE.md](LICENSE-FAN-MODULE.md)) from 2.0.0a66:
+use only for Congress of Vienna in Vassal or CyberBoard, within GMT Games' Fan Creation Policy, free of charge;
+no ports to other platforms, no commercial use. Neither licence grants any rights in GMT Games' copyrighted
+content.
