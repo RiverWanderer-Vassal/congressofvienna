@@ -24,8 +24,7 @@ Earlier builds were recovered from the maintainers' archives and committed in or
 | 2.0.0a32 | V2 | 3.7.18 | 2025-10-10 | |
 | 2.0.0a57 | V2 | 3.7.22 | 2026-05-14 | |
 | 2.0.0a58 | V2 | 3.7.29 | 2026-10-06 | |
-| 2.0.0a59 | V2 | 3.7.29 | 2026-11-01 | |
-| 2.0.0a60 | V2 | 3.7.29 | 2026-12-12 | GMT fan-creation notice; Help links to GMT's published rules |
+| 2.0.0a59 | V2 | 3.7.29 | 2026-11-01 | On `main` since 2026-12-12 also with GMT's fan-creation notice and Help links to GMT's rules (development line: 2.0.0a65) |
 
 V1 library releases 1.0.3–1.0.5 and 1.0.7–1.0.8 were made by other contributors and are available from the
 [Vassal module library](https://vassalengine.org/library/projects/Congress_of_Vienna); they are not in this history.
