@@ -1,16 +1,20 @@
-# Congress of Vienna – VASSAL module
+# Congress of Vienna – Vassal module
 
-VASSAL module for *Congress of Vienna* (GMT Games), v2 development series.
+> Unofficial, fan-made Vassal module; not an official GMT Games release.
+>
+> All original game content for Congress of Vienna is copyright and TM GMT Games, LLC.
+
+Vassal module for *Congress of Vienna* (GMT Games), v2 development series.
 
 * `dist/` – the unpacked module (buildFile.xml, moduledata, images, sounds, help files).
 * `pom.xml` – Maven build; `./mvnw package` (or `mvnw.cmd package` on Windows) zips `dist/` into `target/CongressOfVienna-<version>.vmod`.
-* Edit the module in the VASSAL editor, then unzip the saved `.vmod` over `dist/` and commit.
+* Edit the module in the Vassal editor, then unzip the saved `.vmod` over `dist/` and commit.
 
 ## History
 
 Earlier builds were recovered from the maintainers' archives and committed in order, with their original save dates.
 
-| Version | Line | VASSAL | Saved | Notes |
+| Version | Line | Vassal | Saved | Notes |
 |---|---|---|---|---|
 | Playtest v51.3 | V1 | 3.6.9 | 2023-02-26 | Original playtest module (Toppen & Esparrago) |
 | 1.0 ("V61 6") | V1 | 3.7.16 | 2025-05-13 | Enhanced by Mark Benson; released on the library as 1.0.6 |
@@ -23,30 +27,30 @@ Earlier builds were recovered from the maintainers' archives and committed in or
 | 2.0.0a59 | V2 | 3.7.29 | 2026-11-01 | |
 
 V1 library releases 1.0.3–1.0.5 and 1.0.7–1.0.8 were made by other contributors and are available from the
-[VASSAL module library](https://vassalengine.org/library/projects/Congress_of_Vienna); they are not in this history.
+[Vassal module library](https://vassalengine.org/library/projects/Congress_of_Vienna); they are not in this history.
 
 ## Contributing
 
 `main` is protected: it can't be deleted or force-pushed, and changes from collaborators arrive by pull request
 (no approval needed, so you can merge your own). Nothing merged is ever lost, so any change can be reverted.
 
-`buildFile.xml` is one large file that VASSAL rewrites on every save, so two people editing the module at the
+`buildFile.xml` is one large file that Vassal rewrites on every save, so two people editing the module at the
 same time will produce changes that can't sensibly be merged. To avoid that:
 
 1. **Claim it.** Say on the CoV Discord that you're editing the module, and say when you're done.
-2. **Start from the latest.** `git pull` on `main`, then build or open that version in the VASSAL editor.
+2. **Start from the latest.** `git pull` on `main`, then build or open that version in the Vassal editor.
 3. **Work on a branch.** `git switch -c my-change`, make your edits, save the `.vmod`.
 4. **Unpack over `dist/`.** Unzip the saved `.vmod` over `dist/` (delete `dist/` first so removed files go too;
    don't commit `__MACOSX/`).
 5. **Commit and open a pull request.** Describe the change and any issue it fixes (`Fixes #12`), then merge it
    promptly so the next person starts from it.
 
-Bump the module version in the VASSAL editor (Module properties) and in `pom.xml` when you make a release.
+Bump the module version in the Vassal editor (Module properties) and in `pom.xml` when you make a release.
 
 ## Bugs and requests
 
 Report faults with **Help > Report an Issue** in the module: it opens this repository's bug form with the module,
-VASSAL and Java versions, the scenario and options, and the current game state filled in. Attach a saved game or log
+Vassal and Java versions, the scenario and options, and the current game state filled in. Attach a saved game or log
 (renamed to `.zip`) from just before the fault. You can also open the form directly from the
 [Issues](https://github.com/RiverWanderer-Vassal/congressofvienna/issues/new/choose) tab.
 
@@ -57,14 +61,20 @@ Older reports are on
 ## Credits
 
 Game design by **Frank Esparrago**, system design by **Mark Herman**, graphics by **Terry Leeds**, published by **GMT Games LLC**.
-Original VASSAL module by **Joel Toppen & Frank Esparrago**; V2 by **Fredrik Lindner & Mark Benson**.
+Original Vassal module by **Joel Toppen & Frank Esparrago**; V2 by **Fredrik Lindner & Mark Benson**.
 See [CREDITS.md](CREDITS.md) for everyone who has worked on the module.
 
 ## Copyright, permission and licence
 
+Unofficial, fan-made Vassal module; not an official GMT Games release.
+All original game content for Congress of Vienna is copyright and TM GMT Games, LLC.
+
+The rule book, playbook, errata and quick-start rules are not bundled in the module: Help links to GMT's own
+published copies.
+
 **Game content.** The game, its rules, map, card and box artwork and other graphics are © GMT Games LLC
 and/or the original game artists. They are included in this module **by permission of GMT Games LLC**, as
-stated in the module's own credits. GMT's published terms for VASSAL and other electronic modules
+stated in the module's own credits. GMT's published terms for Vassal and other electronic modules
 ([GMT Games FAQ](https://www.gmtgames.com/t-faq.aspx), "What are the requirements for using/playing
 electronic versions of GMT Games?") are:
 
@@ -79,7 +89,7 @@ The original module was created with the game's designer, Frank Esparrago, who i
 V1 (see [CREDITS.md](CREDITS.md)).
 
 **Module code.** The module authors have not published a separate licence. In its absence, the module's
-own work (its structure, buildFile.xml, scripting and VASSAL configuration) is offered under the same licence
-as the VASSAL engine it runs on: the **GNU Lesser General Public License v2.1** (see [LICENSE](LICENSE) and
-[VASSAL's licence](https://github.com/vassalengine/vassal/blob/master/LICENSE)). This does not grant any
+own work (its structure, buildFile.xml, scripting and Vassal configuration) is offered under the same licence
+as the Vassal engine it runs on: the **GNU Lesser General Public License v2.1** (see [LICENSE](LICENSE) and
+[Vassal's licence](https://github.com/vassalengine/vassal/blob/master/LICENSE)). This does not grant any
 rights in GMT Games' copyrighted content.

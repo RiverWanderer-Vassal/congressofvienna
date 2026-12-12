@@ -11,13 +11,13 @@
 | Graphics (map, cards and box art used in this module) | **Terry Leeds** |
 | Publisher | **GMT Games LLC** |
 
-## The VASSAL module
+## The Vassal module
 
 ### Version 1 – the original playtest module ("V61")
 
-The original VASSAL module was built for the game's playtest. Its in-module credit reads
+The original Vassal module was built for the game's playtest. Its in-module credit reads
 *"by Joel Toppen & Frank Esparrago"*. It is the version still listed as **Version 1** on the
-[VASSAL module library page](https://vassalengine.org/library/projects/Congress_of_Vienna).
+[Vassal module library page](https://vassalengine.org/library/projects/Congress_of_Vienna).
 
 | Contributor | Contribution |
 |---|---|
@@ -46,6 +46,6 @@ Frank Esparrago. Original Game Graphics by Terry Leeds."*
 
 * The rules summaries, errata and optional rules linked from the module's Help menu are
   published by GMT Games (gmtgames.com and InsideGMT).
-* Built with and for [VASSAL](https://vassalengine.org), the open-source boardgame engine.
+* Built with and for [Vassal](https://vassalengine.org), the open-source boardgame engine.
 
 If you contributed to this module and are missing or mis-credited here, please open an issue.

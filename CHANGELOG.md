@@ -1,6 +1,13 @@
 # Changelog
 
-## 2.0.0a64 (in preparation)
+## 2.0.0a65
+
+Everything in 2.0.0a64 below, plus (Mark, 12 Dec 2026, GMT Fan Creation Policy):
+
+- The About box, `LICENSE.txt` in the module and the README carry GMT's notice, word for word: "Unofficial, fan-made Vassal module; not an official GMT Games release." and "All original game content for Congress of Vienna is copyright and TM GMT Games, LLC."
+- Help links to GMT's own published copies of the Living Rulebook (Oct 2025), the Living Playbook, the card clarifications and errata, and the quick-start rules summary. No rule book is bundled in the module.
+
+## 2.0.0a64 (superseded by a65)
 
 Fixes to a63, found in the a63 play test (30 Nov 2026, log CoV-a63-test-log.vlog) and the first a64 test (CoV-a64-test-log.vlog):
 
