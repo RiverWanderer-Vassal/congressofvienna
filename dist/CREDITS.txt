@@ -1,0 +1,16 @@
+Congress of Vienna: Diplomacy, Negotiation & War in Europe 1813-1814
+Game design: Frank Esparrago. System design: Mark Herman.
+Graphics (map, cards and box art used in this module): Terry Leeds.
+Published by GMT Games LLC.
+
+Vassal module, version 2 (this module)
+By Fredrik Lindner (frelin) and Mark Benson (riverwanderer / marktb1961), with alpha testing and bug reports from the players on the Congress of Vienna module test Discord server.
+
+Vassal module, version 1 (the original playtest module)
+By Joel Toppen and Frank Esparrago. Enhancements and library release 1.0.6 by Mark Benson; library releases 1.0.3 to 1.0.5 by Alexander331bc, and 1.0.7 and 1.0.8 by Wyldman68.
+
+The rules, playbook, errata and optional rules linked from the Help menu are GMT Games' own published copies (gmtgames.com and InsideGMT).
+
+Built with and for Vassal (vassalengine.org), the open-source boardgame engine.
+
+Missing or mis-credited? Please tell us through Help > Report an Issue.

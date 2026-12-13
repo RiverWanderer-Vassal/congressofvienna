@@ -18,10 +18,13 @@ Mark Benson's tools/ scripts: Fan Module Source Licence 1.0).
    Fredrik Lindner and Mark Benson; it moves to the licence below only with both co-authors' agreement.
 
 2. Mark Benson's scripts: Fan Module Source Licence 1.0 (LICENSE-FAN-MODULE.md)
-   tools/ (the build scripts in tools/build/ and the issue triage in tools/triage/), and any file whose header names
-   that licence. Source-available, not open source: use only for Congress of Vienna in Vassal or CyberBoard, within
+   tools/ (the build scripts in tools/build/ and the issue triage in tools/triage/), the module's Java code in
+   src/cov/, and any file whose header names that licence. Source-available, not open source: use only for Congress of Vienna in Vassal or CyberBoard, within
    GMT Games' Fan Creation Policy, free of charge; no ports to other platforms and no commercial use. Source files
    carry the header "SPDX-License-Identifier: LicenseRef-Fan-Module-1.0".
+
+src/vbase/ and the scripts tools/sync-base.sh, tools/vassal-lib.sh, tools/jdk-check.sh and tools/deprecation-check.sh
+are copied from vassal-base (https://github.com/RiverWanderer-Vassal/vassal-base) and stay under the LGPL 2.1.
 
 GMT Games' art, card text and other game content in dist/ are GMT's and not licensed by either licence.
 Copies of tools/ taken before 2.0.0a66 (2026-12-12) keep the LGPL 2.1 they were published under.

@@ -9,6 +9,9 @@ Vassal module for *Congress of Vienna* (GMT Games), v2 development series.
 * `dist/` – the unpacked module (buildFile.xml, moduledata, images, sounds, help files).
 * `pom.xml` – Maven build; `./mvnw package` (or `mvnw.cmd package` on Windows) zips `dist/` into `target/CongressOfVienna-<version>.vmod`.
 * Edit the module in the Vassal editor, then unzip the saved `.vmod` over `dist/` and commit.
+* `src/` – the module's Java code, compiled into the `.vmod` by the build: `src/cov/` (the About window) and
+  `src/vbase/`, copied from [vassal-base](https://github.com/RiverWanderer-Vassal/vassal-base) at a release tag with
+  `tools/sync-base.sh <tag> src tools` (don't edit it here). The buildFile's `<cov.CongressOfVienna/>` component loads it.
 
 ## History
 
@@ -97,7 +100,8 @@ V1 (see [CREDITS.md](CREDITS.md)).
 structure, buildFile.xml, scripting and Vassal configuration in `dist/`) is under the **GNU Lesser General Public
 License v2.1** ([LICENSE-LGPL-2.1.txt](LICENSE-LGPL-2.1.txt)); Version 2 is by Fredrik Lindner and Mark Benson and
 moves to a stricter licence only with both co-authors' agreement. Mark Benson's build and triage scripts in `tools/`
-are under the **Fan Module Source Licence 1.0** ([LICENSE-FAN-MODULE.md](LICENSE-FAN-MODULE.md)) from 2.0.0a66:
+and his code in `src/cov/` are under the **Fan Module Source Licence 1.0** ([LICENSE-FAN-MODULE.md](LICENSE-FAN-MODULE.md)) from 2.0.0a66:
 use only for Congress of Vienna in Vassal or CyberBoard, within GMT Games' Fan Creation Policy, free of charge;
 no ports to other platforms, no commercial use. Neither licence grants any rights in GMT Games' copyrighted
-content.
+content. `src/vbase/` and the base scripts in `tools/` (`sync-base.sh`, `vassal-lib.sh`, `jdk-check.sh`,
+`deprecation-check.sh`) come from vassal-base under the LGPL 2.1.
