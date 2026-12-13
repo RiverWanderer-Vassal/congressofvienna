@@ -3,9 +3,9 @@ All original game content for Congress of Vienna is copyright and TM GMT Games, 
 An unofficial community project; not an official GMT Games release.
 
 Module: by Fredrik Lindner & Mark Benson, under the GNU Lesser General Public License 2.1. Mark Benson's build and
-triage scripts in the source (tools/) are under the Fan Module Source Licence 1.0: use only for Congress of Vienna in
+triage scripts in the source (tools/) and the module's About code (src/cov) are under the Fan Module Source Licence 1.0: use only for Congress of Vienna in
 Vassal or CyberBoard, within GMT Games' Fan Creation Policy, free of charge; no ports, no commercial use. Source and
-full licence texts: https://github.com/RiverWanderer-Vassal/congressofvienna (LICENSE says which files each covers).
+full licence texts: https://github.com/RiverWanderer-Vassal/congressofvienna (LICENSE says which files each covers). The vassal-base code in the module (vbase) is under the LGPL 2.1.
 
 Reusing this module
 Thinking of reusing material from this module? GMT Games' content in it (the art, map, counters and cards, the

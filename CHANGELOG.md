@@ -1,6 +1,14 @@
 # Changelog
 
-## 2.0.0a67
+## 2.0.0a68
+
+Everything in 2.0.0a67 below, plus (Mark, 13 Dec 2026: the About pattern for every module of a published game):
+
+- **New About window** (Help > About Congress of Vienna; on a Mac, the application menu's About): the box art with the version under it (a click on the box opens the game's page at GMT Games), "A Vassal module for Frank Esparrago's Congress of Vienna.", GMT's notice in three short lines with the Fan Creation Policy linked, and the buttons Credits, Find a copy, Licence, Privacy and Close, with Vassal's version small at the bottom right. The old "About Module" item is gone, so there is one About.
+- **Privacy** says only what this module does: it sends nothing itself and uses no server; Help > Report an Issue opens a public GitHub issue form in your browser.
+- The module now carries Java code (`src/`, built into the module): its own About (`src/cov`) and vassal-base v0.15.0 (`src/vbase`). On a Mac the Dock shows the module's name and icon.
+
+## 2.0.0a67 (superseded by a68)
 
 Everything in 2.0.0a66 below, plus (Mark, 12 Dec 2026): "Reusing this module" in `LICENSE.txt` in the module, the source's `LICENSE` and the README. GMT Games' content in the module may be reused only under GMT Games' Fan Creation Policy (gmtgames.com/t-licensing.aspx); the code is under the licences in `LICENSE`.
 
